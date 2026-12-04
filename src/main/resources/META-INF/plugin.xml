@@ -1,0 +1,32 @@
+<idea-plugin>
+    <id>io.github.donquixote.twigtagbackgrounds</id>
+    <name>Twig Tag Backgrounds</name>
+    <vendor url="https://github.com/donquixote">donquixote</vendor>
+
+    <description><![CDATA[
+    <p>Gives Twig tags their own background color, so Twig logic stands out from the HTML around it.
+    Made for long Twig templates, such as Drupal and Symfony themes.</p>
+    <ul>
+      <li><code>{% %}</code> statements: a pale background by default.</li>
+      <li><code>{{ }}</code> prints and <code>{# #}</code> comments: no background by default, can be turned on.</li>
+    </ul>
+    <p>Colors can be changed or turned off in <i>Settings | Editor | Color Scheme | Twig Tag Backgrounds</i>.</p>
+    <p>To see the structure of a template (which tags belong together, which branch of an <code>if</code> the caret
+    is in), try the <a href="https://plugins.jetbrains.com/search?search=Code%20Block%20Arcs">Code Block Arcs</a>
+    plugin.</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <p>0.1.0: first public release.</p>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.jetbrains.twig</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <annotator language="Twig" implementationClass="io.github.donquixote.twigtagbackgrounds.TwigTagBackgroundsAnnotator"/>
+        <colorSettingsPage implementation="io.github.donquixote.twigtagbackgrounds.TwigTagBackgroundsColorSettingsPage"/>
+        <additionalTextAttributes scheme="Default" file="colorSchemes/TwigTagBackgroundsDefault.xml"/>
+        <additionalTextAttributes scheme="Darcula" file="colorSchemes/TwigTagBackgroundsDarcula.xml"/>
+    </extensions>
+</idea-plugin>

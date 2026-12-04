@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <!-- Twig Tag Backgrounds: three tag lines, the {% %} ones on a pale background -->
+  <rect x="3" y="4" width="34" height="9" rx="2.5" fill="#C9D3EE"/>
+  <rect x="3" y="27" width="34" height="9" rx="2.5" fill="#C9D3EE"/>
+  <g fill="#7B8FE6">
+    <rect x="7" y="7" width="26" height="3" rx="1.5"/>
+    <rect x="12" y="18.5" width="18" height="3" rx="1.5"/>
+    <rect x="7" y="30" width="26" height="3" rx="1.5"/>
+  </g>
+</svg>
