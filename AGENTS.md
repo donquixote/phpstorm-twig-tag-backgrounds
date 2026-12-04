@@ -58,11 +58,13 @@ Code Block Arcs is published (removed for 0.1.0 so the link doesn't lead to an e
 - PhpStorm **2026.1.4** (build PS-261.26222.71), Linux (Fedora 44, KDE, Wayland toolkit), new UI enabled.
 - Build: Gradle 9.9.2 wrapper, IntelliJ Platform Gradle Plugin 2.20.1 (settings plugin), Java toolchain 21,
   `phpstorm("2026.1.4")`, `bundledPlugin("com.jetbrains.twig")`, `sinceBuild = 261`, no `untilBuild`.
+- `verifyPlugin` checks PS 2026.1.4 (oldest supported) and 2026.3.1 (newest release on 2026-12-04); bump the
+  second one when a new PhpStorm comes out.
 - In a fresh yolobox: `sudo apt-get install -y openjdk-21-jdk-headless` (no JDK in the image).
 
 ## Status
 
-- Compiles, `./gradlew verifyPlugin` (PS 2026.1.4): compatible. Tried in PhpStorm 2026.1.4 with
+- Compiles, `./gradlew verifyPlugin` (PS 2026.1.4 and 2026.3.1): compatible, no deprecated / internal API usages. Tried in PhpStorm 2026.1.4 with
   `examples/demo.html.twig`: behaves as expected (see "Layer" above). Pushed to GitHub (2026-12-04).
 - Next: first release 0.1.0. Build the zip, install it once from disk, upload it by hand to the Marketplace (the
   first version must go through the web form; JetBrains reviews it), then tag `v0.1.0`.

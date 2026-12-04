@@ -36,6 +36,7 @@ intellijPlatform {
     pluginVerification {
         ides {
             create(IntelliJPlatformType.PhpStorm, "2026.1.4")
+            create(IntelliJPlatformType.PhpStorm, "2026.3.1")
         }
     }
 }
