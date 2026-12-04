@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>io.github.donquixote.twigtagbackgrounds</id>
     <name>Twig Tag Backgrounds</name>
-    <vendor url="https://github.com/donquixote">donquixote</vendor>
+    <vendor url="https://github.com/donquixote">Andreas Hennings (donquixote)</vendor>
 
     <description><![CDATA[
     <p>Gives Twig tags their own background color, so Twig logic stands out from the HTML around it.
