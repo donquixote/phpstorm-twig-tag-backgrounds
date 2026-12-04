@@ -2,10 +2,11 @@
 
 Context for coding agents continuing work on this project. Read this first, then `README.md`.
 
+Repo: `github.com/donquixote/phpstorm-twig-tag-backgrounds` (branch `main`), locally
+`~/projects/phpstorm/plugins/twig-tag-backgrounds`.
+
 Extracted on 2026-11-30 from the sibling plugin **Twig Arcs** (`github.com/donquixote/phpstorm-twig-arcs`, locally
-`~/projects/phpstorm/plugins/twig-block-tree`), as the subdirectory `twig-tag-backgrounds/` of that repo, not tracked
-there (excluded via `/twig-tag-backgrounds/` in its `.git/info/exclude`). Meant to get its own repo, e.g.
-`donquixote/phpstorm-twig-tag-backgrounds`. Twig Arcs itself will not be released: its arcs, branch states, matching
+`~/projects/phpstorm/plugins/twig-block-tree`); the history starts fresh here, nothing was carried over. Twig Arcs itself will not be released: its arcs, branch states, matching
 tags and condition inference move into **Code Block Arcs**; its tag backgrounds became this plugin (see the
 "Planned" section of the Twig Arcs AGENTS.md for the order of steps).
 
@@ -61,8 +62,13 @@ Code Block Arcs is published (removed for 0.1.0 so the link doesn't lead to an e
 
 ## Status
 
-- Extracted, compiles, `./gradlew verifyPlugin` (PS 2026.1.4): compatible. Tried in PhpStorm 2026.1.4 with `examples/demo.html.twig`: behaves as expected (see "Layer" above). Own git
-  repo exists; next: push to GitHub, first release 0.1.0.
+- Compiles, `./gradlew verifyPlugin` (PS 2026.1.4): compatible. Tried in PhpStorm 2026.1.4 with
+  `examples/demo.html.twig`: behaves as expected (see "Layer" above). Pushed to GitHub (2026-12-04).
+- Next: first release 0.1.0. Build the zip, install it once from disk, upload it by hand to the Marketplace (the
+  first version must go through the web form; JetBrains reviews it), then tag `v0.1.0`.
+- Later: an automated test (`BasePlatformTestCase` asserting the ranges for the cases in `examples/demo.html.twig`);
+  the color settings preview with Twig syntax colors instead of `PlainSyntaxHighlighter`; `publishPlugin` with a
+  Marketplace token; the Code Block Arcs link in the description once that plugin is published.
 
 ## Files
 
