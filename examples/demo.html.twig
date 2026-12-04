@@ -1,0 +1,52 @@
+{# Demo template for trying the plugin: open it in the sandbox IDE (./gradlew runIde).
+   Expected: every {% %} tag has the statement background; {{ }} and {# #} only if set in the color scheme.
+   Block bodies (between a tag and its end tag) must NOT get a background. #}
+{% extends 'base.html.twig' %}
+{% import 'macros.html.twig' as m %}
+
+{% block content %}
+  <ul class="users">
+    {% for user in users %}
+      <li{% if loop.first %} class="first"{% endif %}>
+        {% if user.active %}
+          Hello {{ user.name|title }}!
+        {% elseif user.invited %}
+          {{ 'Invited'|trans }}
+        {% else %}
+          {% include 'login.html.twig' with {redirect: true} only %}
+        {% endif %}
+      </li>
+    {% else %}
+      <li>No users.</li>
+    {% endfor %}
+  </ul>
+
+  {# Whitespace control: the dashes belong to the tag. #}
+  {%- set greeting = 'Hi' -%}
+  {{- greeting -}}
+
+  {# Block set: only the two tags, not the text between them. #}
+  {% set footer %}
+    <footer>{{ site_name }}</footer>
+  {% endset %}
+
+  {# raw / verbatim: only the tags; the content is plain text. #}
+  {% raw %}{{ not a print }} {% not a tag %}{% endraw %}
+  {% verbatim %}{{ also not a print }}{% endverbatim %}
+
+  {# Unknown custom tag (e.g. Drupal's trans): each tag on its own. #}
+  {% trans %}Submitted by {{ author }}{% endtrans %}
+
+  {# Multi-line tag and comment. #}
+  {% include 'card.html.twig' with {
+    title: m.title(user),
+    body: footer,
+  } %}
+  {#
+    A comment
+    over several lines.
+  #}
+
+  {# Incomplete tag while typing: should not break the rest of the file. #}
+  {% if %}
+{% endblock %}

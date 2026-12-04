@@ -58,7 +58,7 @@ description recommends it for the structure visualization).
 
 ## Status
 
-- Extracted, compiles, `./gradlew verifyPlugin` (PS 2026.1.4): compatible. Not yet tried in the real IDE (see "Layer" above). Then: own git repo, first release 0.1.0.
+- Extracted, compiles, `./gradlew verifyPlugin` (PS 2026.1.4): compatible. Not yet tried in the real IDE (see "Layer" above; use `examples/demo.html.twig`). Then: own git repo, first release 0.1.0.
 
 ## Files
 
@@ -69,3 +69,5 @@ description recommends it for the structure visualization).
 - `src/main/resources/colorSchemes/TwigTagBackgrounds{Default,Darcula}.xml`: default `{% %}` background per scheme.
 - `src/main/resources/META-INF/pluginIcon.svg`: Marketplace / plugin list icon (40×40).
 - `LICENSE`: MIT.
+- `examples/demo.html.twig`: manual test template (open it in `./gradlew runIde`); covers nesting, whitespace
+  control, block `set`, `raw` / `verbatim`, unknown custom tags, multi-line tags and an unclosed tag. Not packaged.
