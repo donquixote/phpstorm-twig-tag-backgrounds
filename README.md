@@ -22,7 +22,8 @@ Requires PhpStorm 2026.1 or newer (or another JetBrains IDE with the Twig plugin
 ## Colors
 
 Settings → Editor → Color Scheme → **Twig Tag Backgrounds**: `{% %}` statements, `{{ }}` prints, `{# #}` comments.
-Clearing a color turns that background off.
+Clearing a color turns this plugin's background off. Backgrounds from the Twig plugin's own color settings (e.g.
+Twig → "Twig code") still show; clear them there if you don't want them.
 
 ## Build
 

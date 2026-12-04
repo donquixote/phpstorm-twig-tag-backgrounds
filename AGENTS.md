@@ -25,7 +25,9 @@ Backgrounds for Twig constructs in Twig templates, configurable in Editor → Co
 - `{% %}` statements: pale background by default (`colorSchemes/TwigTagBackgrounds{Default,Darcula}.xml`).
 - `{{ }}` prints, `{# #}` comments: none by default.
 
-Clearing a color in the scheme turns that background off. No settings page, no dependency on Code Block Arcs (the
+Clearing a color in the scheme turns this plugin's background off; an annotation can only paint over, not remove, so
+backgrounds from the Twig plugin's own color settings (e.g. Twig → "Twig code", seen on comments) still show
+through. No settings page, no dependency on Code Block Arcs (the
 description recommends it for the structure visualization).
 
 ## Design
@@ -41,9 +43,9 @@ description recommends it for the structure visualization).
   `SYNTAX` (1000). For annotations the daemon derives the layer from the severity
   (`UpdateHighlightersUtil.getLayer`, checked in the 261 bytecode): `INFORMATION` → `ADDITIONAL_SYNTAX` (3000), which
   would also cover the caret line color (`CARET_ROW` = 2000); `HighlightInfoType.HIGHLIGHTED_REFERENCE_SEVERITY`
-  (public, not internal) → 1999, between the two. We use the latter. **Not yet checked in the real IDE**: set a
-  background on e.g. Twig → "Statement block" or the template data in the scheme and check that this plugin's
-  background still shows, and that the caret line color shows on tags. If not, fall back to Twig Arcs' approach (own
+  (public, not internal) → 1999, between the two. We use the latter. **Checked in PhpStorm 2026.1.4 (2026-12-04)**:
+  the caret line color shows over this plugin's backgrounds, as intended. Not explicitly checked: that this plugin's
+  background wins over one set on e.g. Twig → "Statement block". If it doesn't, fall back to Twig Arcs' approach (own
   `MarkupModel` highlighters at layer `SYNTAX`, see `TwigArcsHighlighter.apply()` / `addAll()` in the Twig Arcs repo).
 - Trade-offs of the annotator: backgrounds of newly typed tags appear after the daemon's delay; with highlighting
   level "None" (or power save mode) there are no backgrounds.
@@ -58,7 +60,8 @@ description recommends it for the structure visualization).
 
 ## Status
 
-- Extracted, compiles, `./gradlew verifyPlugin` (PS 2026.1.4): compatible. Not yet tried in the real IDE (see "Layer" above; use `examples/demo.html.twig`). Then: own git repo, first release 0.1.0.
+- Extracted, compiles, `./gradlew verifyPlugin` (PS 2026.1.4): compatible. Tried in PhpStorm 2026.1.4 with `examples/demo.html.twig`: behaves as expected (see "Layer" above). Own git
+  repo exists; next: push to GitHub, first release 0.1.0.
 
 ## Files
 
