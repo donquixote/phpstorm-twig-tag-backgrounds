@@ -13,9 +13,6 @@
     <p>Colors can be changed or turned off in <i>Settings | Editor | Color Scheme | Twig Tag Backgrounds</i>.
     Turning a color off only removes this plugin's background; backgrounds from the Twig plugin's own color settings
     (e.g. <i>Twig | Twig code</i>) still show.</p>
-    <p>To see the structure of a template (which tags belong together, which branch of an <code>if</code> the caret
-    is in), try the <a href="https://plugins.jetbrains.com/search?search=Code%20Block%20Arcs">Code Block Arcs</a>
-    plugin.</p>
     ]]></description>
 
     <change-notes><![CDATA[

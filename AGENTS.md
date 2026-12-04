@@ -27,8 +27,9 @@ Backgrounds for Twig constructs in Twig templates, configurable in Editor → Co
 
 Clearing a color in the scheme turns this plugin's background off; an annotation can only paint over, not remove, so
 backgrounds from the Twig plugin's own color settings (e.g. Twig → "Twig code", seen on comments) still show
-through. No settings page, no dependency on Code Block Arcs (the
-description recommends it for the structure visualization).
+through. No settings page, no dependency on Code Block Arcs. The README
+recommends it for the structure visualization; the Marketplace description (`plugin.xml`) will too, with a link, once
+Code Block Arcs is published (removed for 0.1.0 so the link doesn't lead to an empty search).
 
 ## Design
 
